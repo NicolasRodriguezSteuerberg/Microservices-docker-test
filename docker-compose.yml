@@ -1,0 +1,55 @@
+services:
+  postgres-test:
+    container_name: postgres-test
+    image: postgres:17
+    ports:
+      - 5432:5432
+    environment:
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test
+      POSTGRES_DB: test
+
+  config-test:
+    container_name: config-test
+    build:
+      context: ./config
+    ports:
+      - 8888:8888
+
+  eureka-test:
+    container_name: eureka-test
+    build:
+      context: ./eureka
+    ports:
+      - "8761:8761"
+    environment:
+      PROFILE: dev
+      CONFIG_HOST: config-test
+      CONFIG_PORT: 8888
+      EUREKA_HOST: eureka_test
+      EUREKA_PORT: 8761
+    restart: on-failure
+    depends_on:
+      - postgres-test
+      - config-test
+
+  service-test:
+    container_name: service-test
+    build:
+      context: ./service-test
+    ports:
+      - 8080:8080
+    environment:
+      PROFILE: dev
+      CONFIG_HOST: config-test
+      CONFIG_PORT: 8888
+      EUREKA_HOST: eureka-test
+      EUREKA_PORT: 8761
+      DB_URL: postgres-test/test
+      DB_USER: test
+      DB_PWD: test
+    restart: on-failure
+    depends_on:
+      - postgres-test
+      - config-test
+      - eureka-test

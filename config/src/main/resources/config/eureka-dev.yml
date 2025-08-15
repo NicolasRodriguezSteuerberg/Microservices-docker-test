@@ -1,0 +1,11 @@
+server:
+  port: 8761
+
+eureka:
+  instance:
+    hostname: ${EUREKA_HOST}
+  client:
+    register-with-eureka: false # por defecto se registra a si mismo
+    fetch-registry: false
+    server-url:
+      defaultZone: http://${EUREKA_HOST}:${EUREKA_PORT}/eureka

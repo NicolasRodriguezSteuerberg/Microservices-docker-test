@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: eureka
+  config:
+    import: configserver:http://${CONFIG_HOST}:${CONFIG_PORT}
+  profiles:
+    active: ${PROFILE}
+  cloud:
+    config:
+      fail-fast: true
+      retry:
+        max-attempts: 10
+        max-interval: 2000
